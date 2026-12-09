@@ -1,0 +1,757 @@
+
+:root {
+    --bg: #0d0d1a;
+    --panel: rgba(22, 22, 43, .85);
+    --neon: #00f0ff;
+    --neon-2: #ff2bd6;
+    --neon-3: #7b2bff;
+    --text: #e8f0ff;
+    --font: 'Press Start 2P', monospace;
+    --header-h: 70px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 10px);
+}
+
+/* ===== Тело: живой градиент ===== */
+body {
+    background: linear-gradient(270deg, #0d0d1a, #12102b, #0d0d1a, #1a0f2e);
+    background-size: 600% 600%;
+    animation: bgShift 25s ease infinite;
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+@keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== Синтвейв-сетка снизу (пол) + CRT-полоски поверх всего ===== */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+    background:
+        /* CRT-сканлайны */
+        repeating-linear-gradient(0deg,
+            rgba(0,0,0,.14) 0 2px,
+            transparent 2px 5px),
+        /* неоновый пол */
+        repeating-linear-gradient(90deg,
+            rgba(0,240,255,.10) 0 1px, transparent 1px 60px),
+        repeating-linear-gradient(0deg,
+            rgba(255,43,214,.10) 0 1px, transparent 1px 60px);
+    transform: perspective(400px) rotateX(58deg) scale(1.8);
+    transform-origin: 50% 100%;
+    animation: gridMove 10s linear infinite;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to   { background-position: 0 0, 0 60px, 0 60px; }
+}
+
+/* ===== Звёзды сверху ===== */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0 0 55vh 0;
+    pointer-events: none;
+    z-index: -3;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 40% 70%, #0ff, transparent),
+        radial-gradient(1.5px 1.5px at 60% 20%, #f0f, transparent),
+        radial-gradient(1px 1px at 80% 50%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 10% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 10%, #0ff, transparent),
+        radial-gradient(1px 1px at 35% 10%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, #fff, transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .25; }
+    to   { opacity: .85; }
+}
+
+/* ===== Выделение текста и скроллбар ===== */
+::selection {
+    background: var(--neon-2);
+    color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0d0d1a; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--neon), var(--neon-2));
+    border-radius: 10px;
+}
+
+/* ===== Шапка: стеклянная панель ===== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--neon);
+    box-shadow: 0 0 20px rgba(0, 240, 255, .35),
+                0 0 40px rgba(255, 43, 214, .15);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#logo-img {
+    display: block;
+    max-width: 100%;
+    max-height: 48px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px var(--neon));
+    transition: filter .3s, transform .3s;
+}
+
+.logo:hover #logo-img {
+    filter: drop-shadow(0 0 18px var(--neon-2));
+    transform: scale(1.08) rotate(-3deg);
+}
+
+/* ===== Меню ===== */
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+}
+
+.menu > li { position: relative; }
+
+.menu a {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    font-family: var(--font);
+    font-size: 11px;
+    text-decoration: none;
+    text-transform: uppercase;
+    color: var(--text);
+    white-space: nowrap;
+    transition: color .2s, background .2s, box-shadow .2s, transform .2s;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    color: var(--neon);
+    background: rgba(0, 240, 255, .08);
+    box-shadow: 0 0 12px rgba(0, 240, 255, .4) inset;
+    transform: translateY(-2px);
+}
+
+/* ===== Подменю ===== */
+.submenu {
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--neon);
+    border-top: none;
+    box-shadow: 0 0 18px rgba(0, 240, 255, .35);
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+}
+
+.dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+}
+
+.dropdown:hover .submenu,
+.dropdown:focus-within .submenu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.submenu a {
+    padding: 12px 18px;
+    font-size: 9px;
+    color: var(--text);
+    border-left: 4px solid transparent;
+    transition: all .2s;
+}
+
+.submenu a:hover {
+    border-left-color: var(--neon-2);
+    background: rgba(255, 43, 214, .1);
+    color: var(--neon-2);
+    padding-left: 26px;
+}
+
+.arrow {
+    font-size: 9px;
+    margin-left: 4px;
+    display: inline-block;
+    transition: transform .25s;
+}
+
+.dropdown:hover > a .arrow,
+.dropdown.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* ===== Бургер ===== */
+.burger {
+    display: none;
+    position: relative;
+    z-index: 1001;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 10px;
+    touch-action: manipulation;
+}
+
+.burger span {
+    width: 26px;
+    height: 3px;
+    background: var(--neon);
+    box-shadow: 0 0 6px var(--neon);
+    transition: transform .3s, opacity .3s;
+}
+
+.burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ===== Секции ===== */
+section {
+    min-height: 60vh;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Заголовки: печатаются сами и светятся ===== */
+section h1 {
+    font-size: clamp(18px, 4vw, 32px);
+    text-align: center;
+    color: #fff;
+    text-shadow:
+        0 0 10px var(--neon),
+        0 0 30px var(--neon),
+        0 0 60px rgba(255, 43, 214, .6);
+    animation:
+        typeIn 1.2s steps(24) .3s both,
+        glowPulse 3s ease-in-out 1.5s infinite,
+        blinkCursor .7s step-end 1.5s infinite;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* печать: текст «выезжает» слева направо */
+@keyframes typeIn {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 -10% 0 0); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 10px var(--neon), 0 0 30px var(--neon); }
+    50%      { text-shadow: 0 0 20px var(--neon-2), 0 0 50px var(--neon-2); }
+}
+
+@keyframes blinkCursor {
+    50% { border-right: 3px solid transparent; }
+}
+
+/* ===== Картинки: парят и светятся ===== */
+#main, #reklama {
+    max-width: 900px;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 25px rgba(0, 240, 255, .5),
+                0 0 60px rgba(255, 43, 214, .25);
+    animation: floaty 5s ease-in-out infinite;
+    transition: box-shadow .3s;
+}
+
+#main:hover, #reklama:hover {
+    box-shadow: 0 0 40px rgba(255, 43, 214, .6),
+                0 0 90px rgba(0, 240, 255, .35);
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+/* ===== Текст на страницах продуктов ===== */
+main {
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeUp .8s ease both;
+}
+
+/* ===== Пункты для мобильных ===== */
+.only-mobile { display: none; }
+
+/* ===== Планшеты и узкие десктопы ===== */
+@media (max-width: 1024px) {
+    .menu a { padding: 10px 12px; font-size: 10px; }
+    .submenu a { font-size: 8px; }
+}
+
+/* ===== Мобильная версия ===== */
+@media (max-width: 768px) {
+    :root { --header-h: 60px; }
+
+    .header-inner { padding: 0 16px; }
+    #logo-img { max-height: 38px; }
+
+    .burger { display: flex; }
+
+    .only-desktop { display: none; }
+    .only-mobile  { display: block; }
+
+    /* Панель, которая вылетает из бургера.
+       Открывается классом .open — его добавляет script.js */
+    #menu1 {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        border-bottom: 2px solid var(--neon);
+        box-shadow: 0 0 18px rgba(0, 240, 255, .35),
+                    0 8px 24px rgba(0, 240, 255, .2);
+        opacity: 0;
+        transform: translateY(-16px);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .3s ease, transform .3s ease, visibility .3s;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    #menu1.open {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .menu {
+        flex-direction: column;
+        padding: 10px;
+        gap: 4px;
+    }
+
+    .menu a {
+        display: block;
+        padding: 14px 16px;
+        font-size: 11px;
+        white-space: normal;
+        color: var(--text);
+        border: 1px solid transparent;
+        transition: color .2s, background .2s, box-shadow .2s;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible,
+    .menu a:active {
+        color: var(--neon);
+        background: rgba(0, 240, 255, .08);
+        box-shadow: 0 0 12px rgba(0, 240, 255, .4) inset;
+    }
+
+    .submenu {
+        position: static;
+        display: none;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        border: none;
+        box-shadow: none;
+        background: rgba(0, 240, 255, .05);
+        border-left: 2px solid var(--neon);
+        margin: 4px 0 4px 12px;
+    }
+
+    .dropdown.active .submenu { display: block; }
+    .dropdown.active .arrow { transform: rotate(180deg); }
+    .dropdown::after { content: none; }
+}
+
+/* ===== Очень маленькие экраны ===== */
+@media (max-width: 380px) {
+    .header-inner { padding: 0 10px; gap: 8px; }
+    #logo-img { max-height: 32px; }
+    section { padding: 32px 16px; }
+}
+
+section h1 {
+    background: linear-gradient(90deg,
+        #fff 0%, var(--neon) 25%, #fff 50%,
+        var(--neon-2) 75%, #fff 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+        typeIn 1.2s steps(24) .3s both,
+        shineText 6s linear infinite;
+    -webkit-text-stroke: 1px rgba(0, 240, 255, .35);
+}
+
+@keyframes shineText {
+    from { background-position: 0% 50%; }
+    to   { background-position: 300% 50%; }
+}
+
+/* ===== Виньетка: края экрана плавно темнеют, взгляд в центр ===== */
+.vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse at center,
+        transparent 55%, rgba(5, 5, 15, .55) 100%);
+}
+
+/* создаём её без HTML: вешаем на последний div или на body */
+@supports (backdrop-filter: blur(1px)) {
+    body::marker { content: none; }
+}
+body > .vignette { display: block; }
+
+/* ===== Картинки: рамка-неон бежит по периметру ===== */
+#main, #reklama {
+    position: relative;
+    overflow: hidden;
+}
+
+#main::after, #reklama::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 16px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--neon) 60deg,
+        transparent 120deg,
+        var(--neon-2) 240deg,
+        transparent 300deg);
+    animation: borderSpin 5s linear infinite;
+    opacity: .55;
+    pointer-events: none;
+    /* свет видим только на краю */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    padding: 2px;
+}
+
+@keyframes borderSpin {
+    to { transform: rotate(1turn); }
+}
+
+/* ===== Блик-искра, пробегающая по картинке ===== */
+#main::before, #reklama::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -150%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(115deg,
+        transparent 20%,
+        rgba(255, 255, 255, .18) 45%,
+        rgba(0, 240, 255, .25) 50%,
+        rgba(255, 255, 255, .18) 55%,
+        transparent 80%);
+    transform: rotate(15deg);
+    animation: sweep 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes sweep {
+    0%, 60%  { left: -150%; }
+    100%     { left: 150%; }
+}
+
+/* ===== Пункты меню: неоновая линия подчёркивания ===== */
+.menu > li > a {
+    position: relative;
+}
+
+.menu > li > a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: var(--neon);
+    box-shadow: 0 0 8px var(--neon);
+    transform: translateX(-50%);
+    transition: width .25s ease;
+}
+
+.menu > li > a:hover::after,
+.menu > li > a:focus-visible::after {
+    width: 60%;
+}
+
+/* ===== Логотип: ореол-пульс ===== */
+.logo::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    margin-top: -11px;
+    margin-left: -11px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(0, 240, 255, .25), transparent 70%);
+    animation: halo 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.logo { position: relative; }
+
+@keyframes halo {
+    0%, 100% { opacity: .4; transform: scale(1); }
+    50%      { opacity: .9; transform: scale(1.25); }
+}
+
+/* ===== Секции: тонкая неоновая линия-разделитель сверху ===== */
+section::before {
+    content: '';
+    display: block;
+    width: min(60vw, 400px);
+    height: 2px;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg,
+        transparent, var(--neon), var(--neon-2), transparent);
+    box-shadow: 0 0 10px var(--neon);
+    opacity: .7;
+}
+
+/* ===== Лёгкий глитч-дрожь заголовка раз в несколько секунд ===== */
+section h1 {
+    animation:
+        typeIn 1.2s steps(24) .3s both,
+        shineText 6s linear infinite,
+        glitchJitter 7s infinite;
+}
+
+@keyframes glitchJitter {
+    0%, 92%, 100% { transform: translate(0, 0) skewX(0); }
+    93%           { transform: translate(-2px, 1px) skewX(-3deg); }
+    94%           { transform: translate(2px, -1px) skewX(3deg); }
+    95%           { transform: translate(0, 0) skewX(0); }
+}
+
+/* ===== Плавная прокрутка с подсветкой активной секции (декор) ===== */
+section {
+    position: relative;
+}
+
+section::after {
+    content: '';
+    position: absolute;
+    inset: 12% 18%;
+    border-radius: 20px;
+    background: radial-gradient(ellipse,
+        rgba(0, 240, 255, .04), transparent 70%);
+    pointer-events: none;
+}
+
+.aurora {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -4;
+    pointer-events: none;
+}
+
+.aurora span {
+    position: absolute;
+    width: 60vw;
+    height: 30vh;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .16;
+}
+
+.aurora span:nth-child(1) {
+    background: var(--neon);
+    top: -10%;
+    left: -10%;
+    animation: drift1 18s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(2) {
+    background: var(--neon-2);
+    top: -5%;
+    right: -15%;
+    animation: drift2 22s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(3) {
+    background: var(--neon-3);
+    top: 10%;
+    left: 30%;
+    animation: drift3 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+    from { transform: translate(0, 0) rotate(0deg) scale(1); }
+    to   { transform: translate(12vw, 8vh) rotate(25deg) scale(1.2); }
+}
+@keyframes drift2 {
+    from { transform: translate(0, 0) rotate(0deg) scale(1.1); }
+    to   { transform: translate(-14vw, 10vh) rotate(-20deg) scale(1); }
+}
+@keyframes drift3 {
+    from { transform: translate(0, 0) scale(.9); }
+    to   { transform: translate(-10vw, -6vh) scale(1.3); }
+}
+
+/* ===== Загрузочный экран: система «включается» ===== */
+#boot {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: #0d0d1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    animation: bootHide .4s ease 2.2s forwards;
+    pointer-events: none;
+}
+
+#boot .boot-title {
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon);
+    letter-spacing: 3px;
+    animation: bootBlink .4s step-end infinite alternate;
+}
+
+#boot .boot-bar {
+    width: min(60vw, 320px);
+    height: 10px;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 12px rgba(0, 240, 255, .5);
+    overflow: hidden;
+}
+
+#boot .boot-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--neon), var(--neon-2));
+    box-shadow: 0 0 16px var(--neon-2);
+    animation: bootLoad 1.8s ease .2s forwards;
+}
+
+@keyframes bootLoad { to { width: 100%; } }
+@keyframes bootBlink { from { opacity: 1; } to { opacity: .55; } }
+@keyframes bootHide { to { opacity: 0; visibility: hidden; } }
+
+/* ===== Текст на страницах продуктов — в светящуюся карточку ===== */
+main > div {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--neon);
+    border-radius: 16px;
+    padding: 28px 34px;
+    max-width: 700px;
+    margin: 30px auto;
+    box-shadow: 0 0 20px rgba(0, 240, 255, .35),
+                inset 0 0 40px rgba(0, 240, 255, .05);
+    animation: floaty 6s ease-in-out infinite;
+}
+
+/* ===== Наведение на пункты меню: RGB-расщепление ===== */
+.menu > li > a:hover {
+    text-shadow:
+        -2px 0 var(--neon-2),
+        2px 0 var(--neon);
+}
+
+/* ===== Секции: мягкая подсветка снизу, как от сцены ===== */
+section {
+    background: radial-gradient(ellipse at bottom,
+        rgba(0, 240, 255, .06), transparent 65%);
+}
+
+/* ===== Уважаем тех, кому много анимации тяжело ===== */
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after,
+    section h1, #main, #reklama,
+    main > div, .aurora span {
+        animation: none !important;
+    }
+}
+
+
+

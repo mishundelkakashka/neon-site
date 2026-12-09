@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>MAIN</title>
+</head>
+<body>
+    <div class="aurora"><span></span><span></span><span></span></div>
+
+<div id="boot">
+    <div class="boot-title">Загрузочка...</div>
+    <div class="boot-bar"><div class="boot-fill"></div></div>
+</div>
+
+    <div class="vignette"></div>
+   <header class="header" id="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="На главную">
+            <img id="logo-img" src="lisa.png" alt="Логотип сайта">
+        </a>
+
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Главная</a></li>
+            </ul>
+        </nav>
+
+        <nav id="menu1">
+    <ul class="menu">
+        <!-- мобильные пункты бургера -->
+        <li class="only-mobile"><a href="main.html">Продукт 1</a></li>
+        <li class="only-mobile"><a href="main2.html">Продукт 2</a></li>
+        <li class="only-mobile"><a href="#m3_3">Продукт 3</a></li>
+        <li class="only-mobile"><a href="#m3_4">Продукт 4</a></li>
+        <li class="only-mobile"><a href="#m3_5">Продукт 5</a></li>
+    </ul>
+</nav>
+
+    </div>
+</header>
+
+<img id="reklama" src="реклама.png" alt="">
+    <div>
+       <main>
+        бургер сочный
+    </main>
+    </div>
+
+    <script>
+        (function () {
+            var burger = document.getElementById('burger');
+            var menu = document.getElementById('menu1');
+            if (!burger || !menu) return;
+
+            burger.addEventListener('click', function () {
+                var open = menu.classList.toggle('open');
+                burger.classList.toggle('open', open);
+                burger.setAttribute('aria-expanded', String(open));
+            });
+        })();
+    </script>
+
+    <div class="crt-overlay"></div>
+<div class="cursor-glow" id="cursor-glow"></div>
+
+</body>
+</html>
